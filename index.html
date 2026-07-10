@@ -1,46 +1,77 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 
 <head>
 <meta charset="UTF-8">
-<title>今天喝什么</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今天喝什么？</title>
 
 <style>
 
 body{
     margin:0;
-    padding:0;
     background:#FFF7E8;
     font-family:"Microsoft YaHei";
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
     text-align:center;
 }
 
 h1{
-    margin-top:80px;
     font-size:50px;
+    margin-bottom:40px;
 }
 
 #result{
-    margin-top:60px;
-    font-size:70px;
-    color:#ff4d4f;
+    width:320px;
+    height:100px;
+    line-height:100px;
+    margin:auto;
+    border-radius:20px;
+    background:white;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+    font-size:42px;
     font-weight:bold;
+    color:#ff4d4f;
 }
 
 button{
-    margin-top:80px;
-    width:240px;
-    height:70px;
-    font-size:28px;
+
+    margin-top:50px;
+    width:220px;
+    height:65px;
+
     border:none;
     border-radius:15px;
+
     background:#00b894;
+
     color:white;
+
+    font-size:28px;
+
     cursor:pointer;
+
+    transition:.2s;
 }
 
 button:hover{
+
     background:#00a383;
+
+}
+
+button:disabled{
+
+    background:#999;
+
+    cursor:not-allowed;
+
 }
 
 </style>
@@ -49,23 +80,28 @@ button:hover{
 
 <body>
 
-<h1>🎲 今天喝什么？</h1>
+<div class="container">
+
+<h1>🥤 今天喝什么？</h1>
 
 <div id="result">
 
-点击按钮开始抽奖
+点击开始抽
 
 </div>
 
-<button onclick="draw()">
+<button id="btn" onclick="draw()">
 
 开始抽
 
 </button>
 
+</div>
+
 <script>
 
 const shops=[
+
 "蜜雪冰城",
 "霸王茶姬",
 "喜茶",
@@ -74,14 +110,46 @@ const shops=[
 "古茗",
 "沪上阿姨",
 "CoCo都可",
-"一点点"
+"一点点",
+"7分甜",
+"益禾堂",
+"书亦烧仙草"
+
 ];
 
 function draw(){
 
+const btn=document.getElementById("btn");
+
+const result=document.getElementById("result");
+
+btn.disabled=true;
+
+btn.innerHTML="抽奖中...";
+
+let timer=setInterval(()=>{
+
 let index=Math.floor(Math.random()*shops.length);
 
-document.getElementById("result").innerHTML=shops[index];
+result.innerHTML=shops[index];
+
+},80);
+
+// 三秒后停止
+
+setTimeout(()=>{
+
+clearInterval(timer);
+
+let finalIndex=Math.floor(Math.random()*shops.length);
+
+result.innerHTML="🎉 "+shops[finalIndex];
+
+btn.disabled=false;
+
+btn.innerHTML="再抽一次";
+
+},3000);
 
 }
 
